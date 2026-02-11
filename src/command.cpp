@@ -1,8 +1,10 @@
 #include "command.h"
+#include "config.h"
 #include "state_machine.h"
 #include "pid.h"
 #include "motor.h"
 #include "sensor.h"
+
 
 bool debugMode = true;
 static String inputString = "";
@@ -23,7 +25,7 @@ static void cmdSetBase(String param);
 static void cmdSetMin(String param);
 static void cmdSetMax(String param);
 static void cmdDebug(String param);
-static void cmdState(String param);
+
 // 以后新增命令在这里加声明
 
 // ===== 命令表（核心！新增命令只需在这里加一行）=====
