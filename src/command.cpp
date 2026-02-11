@@ -25,6 +25,10 @@ static void cmdSetBase(String param);
 static void cmdSetMin(String param);
 static void cmdSetMax(String param);
 static void cmdDebug(String param);
+static void cmdForward(String param);
+static void cmdBackward(String param);
+static void cmdLeft(String param);
+static void cmdRight(String param);
 
 // 以后新增命令在这里加声明
 
@@ -37,6 +41,10 @@ static const CommandEntry commandTable[] = {
     {"min",      cmdSetMin},
     {"max",      cmdSetMax},
     {"debug",    cmdDebug},
+    {"forward",  cmdForward},
+    {"backward", cmdBackward},
+    {"left",     cmdLeft},
+    {"right",    cmdRight},
     {"stop",     [](String){ changeState(STATE_IDLE); }},
     {"idle",     [](String){ changeState(STATE_IDLE); }},
     {"start",    [](String){ changeState(STATE_LINE_FOLLOW); }},
@@ -143,4 +151,52 @@ void printDebugInfo() {
     Serial.print("PID参数 Kp="); Serial.print(Kp,2);
     Serial.print(" Ki="); Serial.print(Ki,4);
     Serial.print(" Kd="); Serial.println(Kd,2);
+}
+
+
+// ===== 手动遥控命令实现 =====
+static void cmdForward(String param) {
+    int speed = baseSpeed;  // 使用当前基准速度
+    if (param.length() > 0) {
+        speed = param.toInt();  // 允许 forward=200 指定速度
+        speed = constrain(speed, minSpeed, maxSpeed);
+    }
+    setMotorSpeed(speed, speed);   // 两轮同速前进
+    changeState(STATE_MANUAL);     // 切换到手动模式
+    Serial.print("前进，速度="); Serial.println(speed);
+}
+
+static void cmdBackward(String param) {
+    int speed = baseSpeed;
+    if (param.length() > 0) {
+        speed = param.toInt();
+        speed = constrain(speed, minSpeed, maxSpeed);
+    }
+    setMotorSpeed(-speed, -speed); // 两轮同速后退
+    changeState(STATE_MANUAL);
+    Serial.print("后退，速度="); Serial.println(speed);
+}
+
+static void cmdLeft(String param) {
+    int speed = baseSpeed;
+    if (param.length() > 0) {
+        speed = param.toInt();
+        speed = constrain(speed, minSpeed, maxSpeed);
+    }
+    // 原地左转：左轮后退，右轮前进
+    setMotorSpeed(-speed, speed);
+    changeState(STATE_MANUAL);
+    Serial.print("左转，速度="); Serial.println(speed);
+}
+
+static void cmdRight(String param) {
+    int speed = baseSpeed;
+    if (param.length() > 0) {
+        speed = param.toInt();
+        speed = constrain(speed, minSpeed, maxSpeed);
+    }
+    // 原地右转：左轮前进，右轮后退
+    setMotorSpeed(speed, -speed);
+    changeState(STATE_MANUAL);
+    Serial.print("右转，速度="); Serial.println(speed);
 }

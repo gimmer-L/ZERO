@@ -8,8 +8,10 @@ enum SystemState {
     STATE_IDLE,
     STATE_LINE_FOLLOW,
     STATE_CALIBRATING,
-    // 以后新增状态直接在这里添加
+    STATE_MANUAL,      // <--- 新增：手动遥控模式
 };
+    // 以后新增状态直接在这里添加
+
 
 // 当前状态与上一状态（外部可读）
 extern SystemState currentState;
@@ -29,6 +31,7 @@ String getStateName(SystemState state);
 void stateIdle();
 void stateLineFollow();
 void stateCalibrating();
+void stateManual();   // <--- 新增手动模式状态处理函数
 // 新增状态时，在这里加声明，并在 .cpp 实现
 
 // 统一状态处理入口（放在 loop 里）

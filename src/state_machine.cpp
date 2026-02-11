@@ -74,6 +74,15 @@ void stateMachineTick() {
         case STATE_CALIBRATING:
             stateCalibrating();
             break;
+        case STATE_MANUAL:        
+            stateManual(); 
+            break;
         // 以后新增状态，在这里加 case
     }
+}
+void stateManual() {
+    // 手动模式下不需要自动执行任何动作
+    // 电机速度完全由串口命令直接设置，这里留空即可
+    // 也可以加一个很小的延时，什么都不做
+    delay(1);
 }
