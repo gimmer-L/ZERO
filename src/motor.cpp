@@ -14,14 +14,18 @@ int leftPWM = 0;
 int rightPWM = 0;
 
 void initMotors() {
-    for (int i = 0; i < 4; i++) pinMode(IN[i], OUTPUT);
+    for (int i = 0; i < 4; i++) {
+        pinMode(IN[i], OUTPUT);
+    }
     pinMode(ENA, OUTPUT);
     pinMode(ENB, OUTPUT);
     stopMotors();
 }
 
 void stopMotors() {
-    for (int i = 0; i < 4; i++) digitalWrite(IN[i], LOW);
+    for (int i = 0; i < 4; i++) {
+        digitalWrite(IN[i], LOW);
+    }
     analogWrite(ENA, 0);
     analogWrite(ENB, 0);
     leftPWM = rightPWM = 0;
