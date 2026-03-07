@@ -109,7 +109,8 @@ void handleSerialInput() {
     if (commandReady) {
         inputString.trim();
         if (inputString.length() > 0) {
-            Serial.print("> "); Serial.println(inputString);
+            Serial.print("> "); 
+            Serial.println(inputString);
             
             // 查找命令表
             bool found = false;
@@ -125,7 +126,8 @@ void handleSerialInput() {
                 }
             }
             if (!found) {
-                Serial.print("未知命令: "); Serial.println(inputString);
+                Serial.print("未知命令: "); 
+                Serial.println(inputString);
             }
         }
         inputString = "";
